@@ -28,6 +28,7 @@ const getHumanChoice = () => {
 const playRound = (humanChoice, computerChoice) => {
 	if (humanChoice === computerChoice) {
 		console.log('Tie!');
+		console.log(`You: ${humanScore}. CPU: ${computerScore}`);
 		return;
 	}
 	if (humanChoice === 'rock') {
@@ -35,7 +36,7 @@ const playRound = (humanChoice, computerChoice) => {
 			computerScore++;
 			console.log('You lost!');
 		} else if (computerChoice === 'scissors') {
-			humanScore;
+			humanScore++;
 			console.log('You won!');
 		}
 	} else if (humanChoice === 'paper') {
@@ -55,9 +56,26 @@ const playRound = (humanChoice, computerChoice) => {
 			console.log('You won!');
 		}
 	}
+	console.log(`You: ${humanScore}. CPU: ${computerScore}`);
 };
 
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
+const playGame = () => {
+	console.log("Let's Play!");
+	while (humanScore < 3 || computerScore < 3) {
+		const humanSelection = getHumanChoice();
+		const computerSelection = getComputerChoice();
+		console.log(humanScore);
+		playRound(humanSelection, computerSelection);
+		if (humanScore === 3) {
+			console.log('You win the game!');
+			console.log('Game over.');
+			break;
+		} else if (computerScore === 3) {
+			console.log('You lost the game!');
+			console.log('Game over.');
+			break;
+		}
+	}
+};
 
-playRound(humanSelection, computerSelection);
+playGame();
